@@ -1,0 +1,404 @@
+{
+  "TotalPages": -1,
+  "TotalItems": 0,
+  "Entries": {
+    "CId": 8365,
+    "CFundId": "00985A",
+    "CFullName": "野村臺灣增強50主動式ETF",
+    "CFundShortName": "主動野村台灣50",
+    "CPcfdate": "2026-12-08T00:00:00",
+    "CNavDt": "2026-12-07T00:00:00",
+    "CNavDtStr": "2026/12/07",
+    "CAnceTotalAv": 24949851178.0,
+    "CAnceTotalIssues": 1465789000.0,
+    "CAnceIssuesDiff": -4500000.0,
+    "CAnceNav": "17.02",
+    "CAnceEstcValue": 8510724.0,
+    "CCtrlBasketValue": 9374000.0,
+    "CCtrlDiffBasketValue": -1433765.0,
+    "CCtrlBasketValueP": 8521235.0,
+    "CCloseDt": null,
+    "CAnceTotalIssuesT1": 0.0,
+    "CEtfindexCurrency": "TWD",
+    "CExRate": 1.0,
+    "CExRateDt": "2026-12-07T00:00:00",
+    "CEtfAcrossTime": "N",
+    "CAnceBaseValue": 500000.0,
+    "Stocks": [
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2330",
+        "CStockName": "台灣積體電路製造",
+        "CQuantity": 1432000,
+        "CWeightsPct": 12.28
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2383",
+        "CStockName": "台光電子材料",
+        "CQuantity": 236000,
+        "CWeightsPct": 3.81
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2303",
+        "CStockName": "聯華電子",
+        "CQuantity": 10318000,
+        "CWeightsPct": 3.6
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "3711",
+        "CStockName": "日月光投資控股",
+        "CQuantity": 1659000,
+        "CWeightsPct": 3.6
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "3037",
+        "CStockName": "欣興電子",
+        "CQuantity": 1180000,
+        "CWeightsPct": 3.36
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "3036",
+        "CStockName": "文曄科技",
+        "CQuantity": 4791000,
+        "CWeightsPct": 3.12
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "6442",
+        "CStockName": "光紅建聖",
+        "CQuantity": 749000,
+        "CWeightsPct": 3.02
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "6669",
+        "CStockName": "緯穎科技服務",
+        "CQuantity": 474036,
+        "CWeightsPct": 2.74
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2059",
+        "CStockName": "川湖科技",
+        "CQuantity": 103000,
+        "CWeightsPct": 2.71
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2327",
+        "CStockName": "國巨",
+        "CQuantity": 1834000,
+        "CWeightsPct": 2.65
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2345",
+        "CStockName": "智邦科技",
+        "CQuantity": 441000,
+        "CWeightsPct": 2.57
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "3081",
+        "CStockName": "聯亞光電工業",
+        "CQuantity": 417000,
+        "CWeightsPct": 2.52
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "6531",
+        "CStockName": "愛普科技",
+        "CQuantity": 1212000,
+        "CWeightsPct": 2.45
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "6488",
+        "CStockName": "環球晶圓",
+        "CQuantity": 1135000,
+        "CWeightsPct": 2.42
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "7769",
+        "CStockName": "鴻勁精密",
+        "CQuantity": 191000,
+        "CWeightsPct": 2.33
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "3653",
+        "CStockName": "健策精密工業",
+        "CQuantity": 124000,
+        "CWeightsPct": 2.28
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2368",
+        "CStockName": "金像電子（股）公司",
+        "CQuantity": 643000,
+        "CWeightsPct": 2.02
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2454",
+        "CStockName": "聯發科技",
+        "CQuantity": 132000,
+        "CWeightsPct": 1.97
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2376",
+        "CStockName": "技嘉科技",
+        "CQuantity": 2039000,
+        "CWeightsPct": 1.96
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2317",
+        "CStockName": "鴻海精密工業",
+        "CQuantity": 2047000,
+        "CWeightsPct": 1.76
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "1605",
+        "CStockName": "華新麗華",
+        "CQuantity": 15455000,
+        "CWeightsPct": 1.76
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "3008",
+        "CStockName": "大立光電",
+        "CQuantity": 105000,
+        "CWeightsPct": 1.73
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "3017",
+        "CStockName": "奇鋐科技",
+        "CQuantity": 165000,
+        "CWeightsPct": 1.7
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "3665",
+        "CStockName": "貿聯控股（BizLink Holding In",
+        "CQuantity": 267000,
+        "CWeightsPct": 1.61
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "8046",
+        "CStockName": "南亞電路板",
+        "CQuantity": 558000,
+        "CWeightsPct": 1.51
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "3189",
+        "CStockName": "景碩科技",
+        "CQuantity": 724000,
+        "CWeightsPct": 1.51
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2308",
+        "CStockName": "台達電子工業",
+        "CQuantity": 348000,
+        "CWeightsPct": 1.51
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2603",
+        "CStockName": "長榮海運",
+        "CQuantity": 1321000,
+        "CWeightsPct": 1.38
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2609",
+        "CStockName": "陽明海運",
+        "CQuantity": 5889000,
+        "CWeightsPct": 1.34
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2610",
+        "CStockName": "中華航空",
+        "CQuantity": 15462000,
+        "CWeightsPct": 1.31
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2344",
+        "CStockName": "華邦電子",
+        "CQuantity": 2709000,
+        "CWeightsPct": 1.26
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "6526",
+        "CStockName": "達發科技",
+        "CQuantity": 377000,
+        "CWeightsPct": 1.1
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "6446",
+        "CStockName": "藥華醫藥",
+        "CQuantity": 206000,
+        "CWeightsPct": 1.02
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "3105",
+        "CStockName": "穩懋半導體",
+        "CQuantity": 479000,
+        "CWeightsPct": 1.01
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "6285",
+        "CStockName": "啟碁科技",
+        "CQuantity": 1253000,
+        "CWeightsPct": 0.99
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2408",
+        "CStockName": "南亞科技",
+        "CQuantity": 726000,
+        "CWeightsPct": 0.97
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "7750",
+        "CStockName": "新代科技",
+        "CQuantity": 199000,
+        "CWeightsPct": 0.95
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "1101",
+        "CStockName": "臺灣水泥",
+        "CQuantity": 8879000,
+        "CWeightsPct": 0.87
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "8996",
+        "CStockName": "高力熱處理工業",
+        "CQuantity": 160000,
+        "CWeightsPct": 0.76
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "3661",
+        "CStockName": "世芯電子",
+        "CQuantity": 44000,
+        "CWeightsPct": 0.72
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "1504",
+        "CStockName": "東元電機",
+        "CQuantity": 2177000,
+        "CWeightsPct": 0.5
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2027",
+        "CStockName": "大成不銹鋼工業",
+        "CQuantity": 2615000,
+        "CWeightsPct": 0.48
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "3231",
+        "CStockName": "緯創資通",
+        "CQuantity": 747000,
+        "CWeightsPct": 0.47
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "1216",
+        "CStockName": "統一企業",
+        "CQuantity": 1419000,
+        "CWeightsPct": 0.43
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "4904",
+        "CStockName": "遠傳電信",
+        "CQuantity": 421000,
+        "CWeightsPct": 0.18
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2412",
+        "CStockName": "中華電信",
+        "CQuantity": 253000,
+        "CWeightsPct": 0.17
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "1301",
+        "CStockName": "台灣塑膠工業",
+        "CQuantity": 403000,
+        "CWeightsPct": 0.1
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "2377",
+        "CStockName": "微星科技",
+        "CQuantity": 186000,
+        "CWeightsPct": 0.09
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "1402",
+        "CStockName": "遠東新世紀",
+        "CQuantity": 168000,
+        "CWeightsPct": 0.02
+      },
+      {
+        "CtblTradeInfoId": 8365,
+        "CStockCode": "3491",
+        "CStockName": "昇達科技",
+        "CQuantity": 1000,
+        "CWeightsPct": 0.01
+      }
+    ],
+    "Futures": [],
+    "Bonds": [],
+    "BondProperty": null,
+    "TradeInfoCurrencies": [
+      {
+        "CId": 0,
+        "CtblTradeInfoId": 8365,
+        "CFromCurrency": "TWD",
+        "CToCurrency": "TWD",
+        "CExchange": 1.0,
+        "CExRateDt": "2026-12-07T00:00:00",
+        "CCreateDt": null
+      }
+    ],
+    "Etfs": [],
+    "Options": [],
+    "CWarning": "",
+    "CCalendarDt": "-",
+    "CBeneficiariesCount": 158711,
+    "CIndexOrProductType": "1",
+    "CAnceTotalIssuesT1Date": null,
+    "CBeneficiariesCountDate": "2026-11-30T00:00:00"
+  },
+  "Message": "",
+  "StatusCode": 0
+}
