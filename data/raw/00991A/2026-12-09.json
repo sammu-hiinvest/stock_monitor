@@ -1,0 +1,769 @@
+{
+  "pcf": {
+    "result": [
+      {
+        "id": 0,
+        "guid": "",
+        "postDate": "2026/12/10",
+        "ifUnitBuy": "Y",
+        "preBuyVal": "6640000",
+        "nav": "56019253161",
+        "qIssue": "4648916000.0",
+        "qDiff": "-2500000.0",
+        "pnav": "12.0500",
+        "sharesPerUnit": "500000",
+        "pVal": "6024980",
+        "mVal": "6024980",
+        "cashDiff": "0",
+        "actCashDiffDate": "2026/12/09",
+        "actCashDiff": "-703995",
+        "actBuyValDate": "2026/12/09",
+        "actBuyVal": "6036005",
+        "preQIssueDate": "-",
+        "preQIssue": "-",
+        "beneficiaryDate": "-",
+        "beneficiaryNum": "-",
+        "countnav_type": "2",
+        "result": [],
+        "rate": [
+          {
+            "i_cur": "NTD",
+            "ddate": "2026/12/09",
+            "price": "33.0400",
+            "updateTime": null
+          }
+        ],
+        "t": null
+      }
+    ],
+    "status": 0,
+    "totalPage": 0,
+    "nowPage": 0,
+    "nextPage": null,
+    "total": null,
+    "responseStatus": null
+  },
+  "assets": {
+    "result": [
+      {
+        "fundID": "ETF23",
+        "twNameFull": "復華台灣未來50主動式ETF基金",
+        "ec002": "(基金之配息來源可能為收益平準金)",
+        "etf002": "00991A",
+        "ec038": "—",
+        "dDate": "2026/12/09",
+        "pcf_FundNav": "56,019,253,161",
+        "pcf_FundQissue": "4,648,916,000",
+        "pcf_Fundpnav": "12.05",
+        "result": [
+          {
+            "ftype": "股票",
+            "itemName": "股票",
+            "tot_mvalue": "55,014,503,962"
+          },
+          {
+            "ftype": "期貨",
+            "itemName": "期貨",
+            "tot_mvalue": "1,544,960,000"
+          },
+          {
+            "ftype": "其他資產",
+            "itemName": "扣除應付買入證券款後現金餘額(NTD)",
+            "tot_mvalue": "1,186,568,690"
+          },
+          {
+            "ftype": "其他資產",
+            "itemName": "期貨保證金(NTD)",
+            "tot_mvalue": "326,854,668"
+          },
+          {
+            "ftype": "其他資產",
+            "itemName": "應付買回款(NTD)",
+            "tot_mvalue": "-1,691,802,799"
+          }
+        ],
+        "diff": null,
+        "detail": [
+          {
+            "ftype": "股票",
+            "stockid": "2330",
+            "stockname": "台灣積體",
+            "qshare": "4,000,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "8,480,000,000",
+            "price": "2,120.0000",
+            "accint": "0",
+            "prate_addaccint": "15.138%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2383",
+            "stockname": "台光電子",
+            "qshare": "1,450,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "5,676,750,000",
+            "price": "3,915.0000",
+            "accint": "0",
+            "prate_addaccint": "10.134%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "3017",
+            "stockname": "奇鋐科技",
+            "qshare": "1,800,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "4,581,000,000",
+            "price": "2,545.0000",
+            "accint": "0",
+            "prate_addaccint": "8.178%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2454",
+            "stockname": "聯發科技",
+            "qshare": "1,250,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "4,506,250,000",
+            "price": "3,605.0000",
+            "accint": "0",
+            "prate_addaccint": "8.044%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "3037",
+            "stockname": "欣興電子",
+            "qshare": "5,800,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "3,886,000,000",
+            "price": "670.0000",
+            "accint": "0",
+            "prate_addaccint": "6.937%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "1303",
+            "stockname": "南亞塑膠",
+            "qshare": "15,000,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "3,585,000,000",
+            "price": "239.0000",
+            "accint": "0",
+            "prate_addaccint": "6.400%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2059",
+            "stockname": "川湖科技",
+            "qshare": "550,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "3,514,500,000",
+            "price": "6,390.0000",
+            "accint": "0",
+            "prate_addaccint": "6.274%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "3711",
+            "stockname": "日月光投",
+            "qshare": "4,800,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "2,529,600,000",
+            "price": "527.0000",
+            "accint": "0",
+            "prate_addaccint": "4.516%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "3189",
+            "stockname": "景碩科技",
+            "qshare": "5,000,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "2,415,000,000",
+            "price": "483.0000",
+            "accint": "0",
+            "prate_addaccint": "4.311%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "8046",
+            "stockname": "南亞電路",
+            "qshare": "3,600,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "2,336,400,000",
+            "price": "649.0000",
+            "accint": "0",
+            "prate_addaccint": "4.171%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "3653",
+            "stockname": "健策精密",
+            "qshare": "430,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "1,995,200,000",
+            "price": "4,640.0000",
+            "accint": "0",
+            "prate_addaccint": "3.562%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2345",
+            "stockname": "智邦科技",
+            "qshare": "1,150,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "1,909,000,000",
+            "price": "1,660.0000",
+            "accint": "0",
+            "prate_addaccint": "3.408%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "5274",
+            "stockname": "信驊科技",
+            "qshare": "155,500",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "1,778,142,500",
+            "price": "11,435.0000",
+            "accint": "0",
+            "prate_addaccint": "3.174%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "6223",
+            "stockname": "旺矽科技",
+            "qshare": "360,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "1,447,200,000",
+            "price": "4,020.0000",
+            "accint": "0",
+            "prate_addaccint": "2.583%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2308",
+            "stockname": "台達電子",
+            "qshare": "1,200,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "1,248,000,000",
+            "price": "1,040.0000",
+            "accint": "0",
+            "prate_addaccint": "2.228%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2368",
+            "stockname": "金像電子",
+            "qshare": "1,500,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "1,116,000,000",
+            "price": "744.0000",
+            "accint": "0",
+            "prate_addaccint": "1.992%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "3529",
+            "stockname": "力旺電子",
+            "qshare": "300,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "934,500,000",
+            "price": "3,115.0000",
+            "accint": "0",
+            "prate_addaccint": "1.668%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "4958",
+            "stockname": "臻鼎-KY",
+            "qshare": "2,400,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "850,800,000",
+            "price": "354.5000",
+            "accint": "0",
+            "prate_addaccint": "1.519%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "3665",
+            "stockname": "貿聯-KY",
+            "qshare": "380,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "549,100,000",
+            "price": "1,445.0000",
+            "accint": "0",
+            "prate_addaccint": "0.980%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2395",
+            "stockname": "研華股份",
+            "qshare": "250,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "168,250,000",
+            "price": "673.0000",
+            "accint": "0",
+            "prate_addaccint": "0.300%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2603",
+            "stockname": "長榮海運",
+            "qshare": "600,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "157,800,000",
+            "price": "263.0000",
+            "accint": "0",
+            "prate_addaccint": "0.282%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "3293",
+            "stockname": "鈊象電子",
+            "qshare": "190,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "155,420,000",
+            "price": "818.0000",
+            "accint": "0",
+            "prate_addaccint": "0.277%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2313",
+            "stockname": "華通電腦",
+            "qshare": "700,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "150,150,000",
+            "price": "214.5000",
+            "accint": "0",
+            "prate_addaccint": "0.268%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "6669",
+            "stockname": "緯穎科技",
+            "qshare": "100,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "148,500,000",
+            "price": "1,485.0000",
+            "accint": "0",
+            "prate_addaccint": "0.265%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2404",
+            "stockname": "漢唐集成",
+            "qshare": "150,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "139,800,000",
+            "price": "932.0000",
+            "accint": "0",
+            "prate_addaccint": "0.250%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "1477",
+            "stockname": "聚陽實業",
+            "qshare": "500,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "135,000,000",
+            "price": "270.0000",
+            "accint": "0",
+            "prate_addaccint": "0.241%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2618",
+            "stockname": "長榮航空",
+            "qshare": "3,000,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "129,750,000",
+            "price": "43.2500",
+            "accint": "0",
+            "prate_addaccint": "0.232%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "1476",
+            "stockname": "儒鴻企業",
+            "qshare": "320,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "124,640,000",
+            "price": "389.5000",
+            "accint": "0",
+            "prate_addaccint": "0.222%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2382",
+            "stockname": "廣達電腦",
+            "qshare": "450,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "120,825,000",
+            "price": "268.5000",
+            "accint": "0",
+            "prate_addaccint": "0.216%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2317",
+            "stockname": "鴻海精密",
+            "qshare": "550,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "118,525,000",
+            "price": "215.5000",
+            "accint": "0",
+            "prate_addaccint": "0.212%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "3231",
+            "stockname": "緯創資通",
+            "qshare": "750,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "116,625,000",
+            "price": "155.5000",
+            "accint": "0",
+            "prate_addaccint": "0.208%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "8299",
+            "stockname": "群聯電子",
+            "qshare": "1,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "1,645,000",
+            "price": "1,645.0000",
+            "accint": "0",
+            "prate_addaccint": "0.003%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "6446",
+            "stockname": "藥華醫藥",
+            "qshare": "1,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "1,280,000",
+            "price": "1,280.0000",
+            "accint": "0",
+            "prate_addaccint": "0.002%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2881",
+            "stockname": "富邦金融",
+            "qshare": "9,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "1,107,000",
+            "price": "123.0000",
+            "accint": "0",
+            "prate_addaccint": "0.002%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "5347",
+            "stockname": "世界先進",
+            "qshare": "8,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "924,000",
+            "price": "115.5000",
+            "accint": "0",
+            "prate_addaccint": "0.002%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2882",
+            "stockname": "國泰金融",
+            "qshare": "9,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "842,400",
+            "price": "93.6000",
+            "accint": "0",
+            "prate_addaccint": "0.002%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2303",
+            "stockname": "聯華電子",
+            "qshare": "8,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "692,000",
+            "price": "86.5000",
+            "accint": "0",
+            "prate_addaccint": "0.001%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "6505",
+            "stockname": "台塑石化",
+            "qshare": "8,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "651,200",
+            "price": "81.4000",
+            "accint": "0",
+            "prate_addaccint": "0.001%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2885",
+            "stockname": "元大金融",
+            "qshare": "9,360",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "573,768",
+            "price": "61.3000",
+            "accint": "0",
+            "prate_addaccint": "0.001%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2891",
+            "stockname": "中國信託",
+            "qshare": "9,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "543,600",
+            "price": "60.4000",
+            "accint": "0",
+            "prate_addaccint": "0.001%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "3044",
+            "stockname": "健鼎科技",
+            "qshare": "1,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "534,000",
+            "price": "534.0000",
+            "accint": "0",
+            "prate_addaccint": "0.001%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2855",
+            "stockname": "統一綜合",
+            "qshare": "9,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "432,000",
+            "price": "48.0000",
+            "accint": "0",
+            "prate_addaccint": "0.001%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2880",
+            "stockname": "華南金融",
+            "qshare": "8,090",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "341,398",
+            "price": "42.2000",
+            "accint": "0",
+            "prate_addaccint": "0.001%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2408",
+            "stockname": "南亞科技",
+            "qshare": "1,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "314,500",
+            "price": "314.5000",
+            "accint": "0",
+            "prate_addaccint": "0.001%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2887",
+            "stockname": "台新新光",
+            "qshare": "8,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "254,000",
+            "price": "31.7500",
+            "accint": "0",
+            "prate_addaccint": "0.000%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2883",
+            "stockname": "凱基金融",
+            "qshare": "8,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "230,400",
+            "price": "28.8000",
+            "accint": "0",
+            "prate_addaccint": "0.000%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "3045",
+            "stockname": "台灣大哥",
+            "qshare": "1,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "127,500",
+            "price": "127.5000",
+            "accint": "0",
+            "prate_addaccint": "0.000%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2412",
+            "stockname": "中華電信",
+            "qshare": "1,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "167,000",
+            "price": "167.0000",
+            "accint": "0",
+            "prate_addaccint": "0.000%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "4904",
+            "stockname": "遠傳電信",
+            "qshare": "1,000",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "105,500",
+            "price": "105.5000",
+            "accint": "0",
+            "prate_addaccint": "0.000%"
+          },
+          {
+            "ftype": "股票",
+            "stockid": "2890",
+            "stockname": "永豐金融",
+            "qshare": "311",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "11,196",
+            "price": "36.0000",
+            "accint": "0",
+            "prate_addaccint": "0.000%"
+          },
+          {
+            "ftype": "期貨",
+            "stockid": "WTX202612",
+            "stockname": "115/12台股期貨",
+            "qshare": "200",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "1,544,960,000",
+            "price": "38,624.0000",
+            "accint": "0",
+            "prate_addaccint": "2.760%"
+          },
+          {
+            "ftype": "其他資產",
+            "stockid": "",
+            "stockname": "扣除應付買入證券款後現金餘額(NTD)",
+            "qshare": "0",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "1,186,568,690",
+            "price": "",
+            "accint": "0",
+            "prate_addaccint": "2.120%"
+          },
+          {
+            "ftype": "其他資產",
+            "stockid": "",
+            "stockname": "期貨保證金(NTD)",
+            "qshare": "0",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "326,854,668",
+            "price": "",
+            "accint": "0",
+            "prate_addaccint": "0.580%"
+          },
+          {
+            "ftype": "其他資產",
+            "stockid": "",
+            "stockname": "應付買回款(NTD)",
+            "qshare": "0",
+            "etf_index": null,
+            "qshareCur": "NTD",
+            "mvalue": "-1,691,802,799",
+            "price": "",
+            "accint": "0",
+            "prate_addaccint": "-3.020%"
+          }
+        ],
+        "summary": [
+          {
+            "ftype": "股票",
+            "totValue": "55,014,503,962",
+            "totRatio": "98.204%"
+          },
+          {
+            "ftype": "期貨",
+            "totValue": "1,544,960,000",
+            "totRatio": "2.760%"
+          },
+          {
+            "ftype": "其他資產",
+            "totValue": "-178,379,441",
+            "totRatio": "-0.320%"
+          }
+        ],
+        "rate": [
+          {
+            "i_cur": "NTD",
+            "ddate": "2026/12/09",
+            "price": "33.0400"
+          }
+        ]
+      }
+    ],
+    "status": 0,
+    "totalPage": 0,
+    "nowPage": 0,
+    "nextPage": null,
+    "total": null,
+    "responseStatus": null
+  }
+}
