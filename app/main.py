@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import DATA_DIR, WATCHLIST
 from app.db import get_connection, init_db
-from app.fetch_bonds import BOND_SERIES
+from app.fetch_bonds import BOND_SERIES, CREDIT_DECOMP_RATINGS, CREDIT_SEED_SUFFIX
 from app.scrapers.stock_price import ensure_price_history
 
 FETCH_LOG_PATH = os.path.join(DATA_DIR, "fetch_task.log")
@@ -1107,6 +1107,82 @@ def bonds_series(ids: str, start: str | None = None, end: str | None = None):
         conn.close()
 
 
+# 信用利差拆解的壓力事件區間 (週一標記日的字串比較)，前端陰影帶與高點對照表共用。
+CREDIT_DECOMP_EVENTS = [
+    {"id": "2018", "label": "2018 貿易戰＋升息", "start": "2018-10-01", "end": "2019-01-31"},
+    {"id": "2020", "label": "2020 疫情", "start": "2020-02-15", "end": "2020-06-30"},
+    {"id": "2022", "label": "2022 升息＋俄烏", "start": "2022-01-01", "end": "2022-12-31"},
+    {"id": "2025", "label": "2025 關稅", "start": "2025-03-15", "end": "2025-05-31"},
+]
+CREDIT_DECOMP_START = "2018-01-01"
+
+
+def _weekly_series(conn, series_id: str) -> dict[str, float]:
+    """某序列的週資料 {週一日期: 該週最後一筆值}。每日 FRED 資料優先；
+    沒有每日資料的週(FRED 只留 3 年)用 data/seed/ 匯入的週資料補。"""
+    weekly: dict[str, float] = {}
+    rows = conn.execute(
+        "SELECT obs_date, value FROM bond_series WHERE series_id = ? AND value IS NOT NULL AND obs_date >= ? ORDER BY obs_date",
+        (series_id + CREDIT_SEED_SUFFIX, CREDIT_DECOMP_START),
+    ).fetchall()
+    for r in rows:
+        weekly[r["obs_date"]] = r["value"]
+    daily = conn.execute(
+        "SELECT obs_date, value FROM bond_series WHERE series_id = ? AND value IS NOT NULL AND obs_date >= ? ORDER BY obs_date",
+        (series_id, CREDIT_DECOMP_START),
+    ).fetchall()
+    for r in daily:  # 依日期遞增，同一週後面的值會蓋掉前面 = 取週收盤
+        d = date.fromisoformat(r["obs_date"])
+        weekly[(d - timedelta(days=d.weekday())).isoformat()] = r["value"]
+    return weekly
+
+
+@app.get("/api/bonds/credit-decomposition")
+def bonds_credit_decomposition():
+    """AA/A/BBB/CCC 公司債殖利率拆解：殖利率(有效殖利率) = 基準利率(殖利率 − OAS) + 風險溢酬(OAS)。
+    週資料，2018 年起；另附各壓力事件區間的風險溢酬高點 vs 最新一週。"""
+    conn = get_connection()
+    try:
+        raw = {
+            rating: (_weekly_series(conn, ey_id), _weekly_series(conn, oas_id))
+            for rating, (ey_id, oas_id) in CREDIT_DECOMP_RATINGS.items()
+        }
+    finally:
+        conn.close()
+
+    weeks = sorted({w for ey, oas in raw.values() for w in ey.keys() & oas.keys()})
+    series = {}
+    for rating, (ey, oas) in raw.items():
+        y = [ey.get(w) if w in oas else None for w in weeks]
+        rp = [oas.get(w) if w in ey else None for w in weeks]
+        base = [round(a - b, 2) if a is not None and b is not None else None for a, b in zip(y, rp)]
+        share = [round(b / a * 100, 1) if a and b is not None else None for a, b in zip(y, rp)]
+        series[rating] = {"yield": y, "base_rate": base, "risk_premium": rp, "share": share}
+
+    latest = {}
+    events = []
+    for rating, s in series.items():
+        idx = max((i for i, v in enumerate(s["yield"]) if v is not None), default=None)
+        if idx is None:
+            continue
+        latest[rating] = {
+            "week": weeks[idx], "yield": s["yield"][idx], "base_rate": s["base_rate"][idx],
+            "risk_premium": s["risk_premium"][idx], "share": s["share"][idx],
+        }
+        for ev in CREDIT_DECOMP_EVENTS:
+            cand = [i for i, w in enumerate(weeks) if ev["start"] <= w <= ev["end"] and s["risk_premium"][i] is not None]
+            if not cand:
+                continue
+            pk = max(cand, key=lambda i: s["risk_premium"][i])
+            events.append({
+                "event": ev["label"], "rating": rating, "peak_week": weeks[pk],
+                "yield": s["yield"][pk], "base_rate": s["base_rate"][pk], "risk_premium": s["risk_premium"][pk],
+                "now_risk_premium": latest[rating]["risk_premium"],
+                "now_vs_peak_pct": round(latest[rating]["risk_premium"] / s["risk_premium"][pk] * 100),
+            })
+    return {"weeks": weeks, "series": series, "latest": latest, "events": events, "event_windows": CREDIT_DECOMP_EVENTS}
+
+
 @app.get("/api/bonds/latest")
 def bonds_latest():
     """非殖利率曲線的幾個關鍵序列(利差/公司債利差/遠期通膨預期)最新值，供頁面頂部關鍵指標卡片用。"""
@@ -1114,7 +1190,7 @@ def bonds_latest():
     try:
         out = []
         for sid, (label, category, _order) in BOND_SERIES.items():
-            if category in ("YIELD_CURVE", "POLICY_RATE", "TAYLOR_INPUT", "CPI_INDEX", "PCE_INDEX", "CPI_SUB_INDEX"):
+            if category in ("YIELD_CURVE", "POLICY_RATE", "TAYLOR_INPUT", "CPI_INDEX", "PCE_INDEX", "CPI_SUB_INDEX", "CREDIT_DECOMP"):
                 continue
             row = conn.execute(
                 "SELECT obs_date, value FROM bond_series WHERE series_id = ? ORDER BY obs_date DESC LIMIT 1",

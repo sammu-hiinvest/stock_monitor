@@ -300,6 +300,18 @@ python scripts/backfill_etf.py --replace 00981A:2026-08-25   # 該區間先刪�
     不到值，變化量整批是 null。改成 `SELECT MAX(obs_date) WHERE obs_date < 最新日期`
     動態找出「資料庫裡實際存在的前一筆」，週末/假日後第一個交易日也能正確對到上一個
     交易日，不會受國定假日或連假長度影響。
+- **信用利差拆解 (殖利率 = 基準利率 + 風險溢酬)**：排在「美債利差走勢 (2Y10Y／3M10Y)」下方。
+  ICE BofA AA／A／BBB／CCC 及以下四個評等的有效殖利率 (`BAMLC0A2CAAEY`/`BAMLC0A3CAEY`/
+  `BAMLC0A4CBBBEY`/`BAMLH0A3HYCEY`) 與 OAS (`BAMLC0A2CAA`/`BAMLC0A3CA`/`BAMLC0A4CBBB`/
+  `BAMLH0A3HYC`)，風險溢酬 = OAS、基準利率 = 殖利率 − OAS。週資料、2018 年起，見
+  `/api/bonds/credit-decomposition`：堆疊面積圖(可切換評等)、四個評等的「溢酬佔殖利率」比較線、
+  2018/2020/2022/2025 四次壓力事件的溢酬高點 vs 最新一週對照表。
+  - **FRED 從 2026-04 起 ICE BofA 序列只保留最近 3 年**，抓不到 2018 年以來的歷史。所以
+    2018-01 ~ 2026-12 的週收盤值另存成 `data/seed/credit_decomp_weekly_seed.csv`(經 TradingView
+    的 FRED 資料取得)，`fetch_bonds.seed_credit_decomp_history()` 在每次 `run_latest`/`backfill`
+    時檢查，沒寫過才以 `<series_id>__WEEKLY_SEED` 的代碼寫進 `bond_series`(跟每日資料分開存，
+    不影響其他用到 `BAMLC0A4CBBB` 的圖表與百分位)。API 把每日 FRED 資料轉成週資料(每週最後一筆、
+    週一為標記日)，有每日資料的週優先用每日資料，其餘用 seed 補。
 - 美國 CPI/PCE 通膨率(含 CPI 九大分項)已搬到獨立的「Macros」頁面，跟 PPI、非農就業、
   家戶調查資料放在一起，見下方「## Macros」章節。
 - **殖利率曲線隱含的政策利率預期走勢**：CME FedWatch 那種 Fed funds futures 逐次FOMC

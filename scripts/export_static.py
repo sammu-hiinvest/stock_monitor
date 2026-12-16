@@ -156,6 +156,7 @@ def export_api_data(client: TestClient, failures: list[tuple[str, str, bool]]) -
         "/api/bonds/yield-curve",
         "/api/bonds/series?ids=DGS10,ACMY10,ACMTP10",
         "/api/bonds/series?ids=T10Y2Y,T10Y3M",
+        "/api/bonds/credit-decomposition",
         "/api/bonds/series?ids=BAMLC0A4CBBB,BAMLH0A0HYM2",
         "/api/bonds/series?ids=T5YIFR,T5YIE",
         "/api/bonds/policy-expectation",

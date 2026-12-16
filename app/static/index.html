@@ -49,6 +49,16 @@
 
   .panel { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:20px; box-shadow:0 1px 2px rgba(16,24,40,0.04), 0 1px 3px rgba(16,24,40,0.06); }
   .panel h2 { margin:0 0 14px; font-size:15px; color:var(--text); }
+  .cd-rating-btns { display:inline-flex; gap:6px; flex-wrap:wrap; }
+  .cd-rating-btn { border:1px solid var(--border); background:var(--panel); color:var(--text); border-radius:8px; padding:4px 12px; font-size:13px; cursor:pointer; }
+  .cd-rating-btn.active { background:#1a2980; border-color:#1a2980; color:#fff; }
+  .cd-latest { display:flex; flex-wrap:wrap; gap:8px 22px; font-size:13px; margin-bottom:10px; }
+  .cd-latest b { font-variant-numeric:tabular-nums; }
+  .cd-events { border-collapse:collapse; width:100%; font-size:12px; font-variant-numeric:tabular-nums; }
+  .cd-events th, .cd-events td { padding:5px 8px; border-bottom:1px solid var(--border); text-align:right; white-space:nowrap; }
+  .cd-events th { color:var(--muted); font-weight:600; }
+  .cd-events th:nth-child(-n+3), .cd-events td:nth-child(-n+3) { text-align:left; }
+  .cd-events td.cd-hot { color:#e53935; font-weight:700; }
   .chart-wrap { height:260px; }
   .light-chart-box { background:#ffffff; }
 
@@ -327,6 +337,30 @@
     <div class="chart-wrap light-chart-box"><canvas id="bondsSpreadChart"></canvas></div>
   </div>
 
+  <div class="panel" id="bondsCreditDecompPanel">
+    <div class="toolbar">
+      <h2 style="margin:0;">信用利差拆解：殖利率 = 基準利率 + 風險溢酬 (週資料，2018 起)</h2>
+      <span style="flex:1"></span>
+      <span class="cd-rating-btns" id="creditDecompRatingBtns">
+        <button class="cd-rating-btn" data-rating="AA">AA</button>
+        <button class="cd-rating-btn" data-rating="A">A</button>
+        <button class="cd-rating-btn active" data-rating="BBB">BBB</button>
+        <button class="cd-rating-btn" data-rating="CCC">CCC 及以下</button>
+      </span>
+    </div>
+    <div style="color:var(--muted); font-size:12px; margin:8px 0 10px;">
+      ICE BofA 各評等公司債指數 (FRED)。風險溢酬 = 選擇權調整利差 (OAS)；基準利率 = 有效殖利率 − OAS，
+      約等於與指數存續期間相當的美債殖利率。灰色陰影為壓力事件區間：2018/10–2019/1 貿易戰＋升息、
+      2020/2–6 疫情、2022 升息＋俄烏、2025/3–5 關稅。週資料取每週最後一筆，會略低於日線高點。
+    </div>
+    <div id="creditDecompLatest" class="cd-latest"></div>
+    <div class="chart-wrap light-chart-box"><canvas id="bondsCreditDecompChart"></canvas></div>
+    <h3 style="font-size:13px; color:var(--muted); margin:16px 0 8px;">風險溢酬佔殖利率比重 (四個評等比較)</h3>
+    <div class="chart-wrap light-chart-box"><canvas id="bondsCreditShareChart"></canvas></div>
+    <h3 style="font-size:13px; color:var(--muted); margin:16px 0 8px;">各次壓力事件的風險溢酬高點 vs 最新一週</h3>
+    <div id="creditDecompEventsWrap" style="overflow-x:auto;"></div>
+  </div>
+
   <div class="panel">
     <h2>投資等級 vs 高收益公司債利差</h2>
     <div class="chart-wrap light-chart-box"><canvas id="bondsCreditChart"></canvas></div>
@@ -473,7 +507,7 @@ const state = {
   funds: [], ticker: null, navChart: null, sizeChart: null, stockChart: null, compareChart: null, allStocks: [],
   txoInitialized: false, txoDates: [], txoMonths: [], txoOiChart: null, txoVolumeChart: null, txoRangeChart: null, txoCompareChart: null,
   futuresInitialized: false, futuresDates: [], futuresMtxRatioChart: null, futuresTmfRatioChart: null,
-  bondsInitialized: false, bondsYieldCurveChart: null, bondsAcmChart: null, bondsSpreadChart: null, bondsCreditChart: null, bondsInflationChart: null, bondsPolicyChart: null, bondsMptChart: null,
+  bondsInitialized: false, bondsYieldCurveChart: null, bondsAcmChart: null, bondsSpreadChart: null, bondsCreditDecompChart: null, bondsCreditShareChart: null, creditDecompData: null, creditDecompRating: 'BBB', bondsCreditChart: null, bondsInflationChart: null, bondsPolicyChart: null, bondsMptChart: null,
   macrosInitialized: false,
   bondsCpiYoyChart: null, bondsCpiMomChart: null, bondsCpiSubYoyChart: null, bondsCpiSubMomChart: null, bondsPceYoyChart: null, bondsPceMomChart: null,
   macroPpiYoyChart: null, macroPpiMomChart: null, macroPayrollChart: null, macroHouseholdRatesChart: null,
@@ -1492,6 +1526,176 @@ async function loadBondsSpreadTrend() {
   );
 }
 
+// 信用利差拆解：堆疊面積(基準利率 + 風險溢酬) + 殖利率線，壓力事件區間用灰色陰影帶標示。
+// 資料來自 /api/bonds/credit-decomposition (週資料，2018 起)，評等切換只重畫圖、不重抓資料。
+const CD_COLORS = { AA: '#1a2980', A: '#26a69a', BBB: '#fb8c00', CCC: '#e53935' };
+const CD_LABELS = { AA: 'AA', A: 'A', BBB: 'BBB', CCC: 'CCC 及以下' };
+
+const cdEventBandPlugin = {
+  id: 'cdEventBands',
+  beforeDatasetsDraw(chart, _args, opts) {
+    const windows = opts && opts.windows;
+    const labels = chart.data.labels;
+    if (!windows || !labels || !labels.length) return;
+    const { ctx, chartArea, scales: { x } } = chart;
+    ctx.save();
+    windows.forEach(ev => {
+      const i0 = labels.findIndex(w => w >= ev.start);
+      let i1 = -1;
+      for (let i = labels.length - 1; i >= 0; i--) { if (labels[i] <= ev.end) { i1 = i; break; } }
+      if (i0 < 0 || i1 < i0) return;
+      const left = x.getPixelForValue(i0), right = x.getPixelForValue(i1);
+      ctx.fillStyle = 'rgba(120,120,120,0.13)';
+      ctx.fillRect(left, chartArea.top, Math.max(2, right - left), chartArea.bottom - chartArea.top);
+      ctx.fillStyle = '#666';
+      ctx.font = '11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(ev.id, (left + right) / 2, chartArea.top + 12);
+    });
+    ctx.restore();
+  },
+};
+
+function cdYearTicks(labels) {
+  // x 軸只在每年第一週標年份，避免四百多週的標籤擠成一團
+  return {
+    color: TXO_INK, autoSkip: false, maxRotation: 0,
+    callback: (_v, i) => (i === 0 || labels[i].slice(0, 4) !== labels[i - 1].slice(0, 4)) ? labels[i].slice(0, 4) : '',
+  };
+}
+
+function cdYearGrid(labels) {
+  // 只在每年第一週畫垂直格線(ticks 沒有 autoSkip，每週都會有一條格線)
+  return (ctx) => {
+    const i = ctx.index;
+    if (i === undefined || !labels[i]) return 'transparent';
+    return (i === 0 || labels[i].slice(0, 4) !== labels[i - 1].slice(0, 4)) ? TXO_GRID : 'transparent';
+  };
+}
+
+function renderCreditDecompLatest(d, rating) {
+  const el = document.getElementById('creditDecompLatest');
+  const L = d.latest[rating];
+  if (!L) { el.textContent = '—'; return; }
+  const fmt = (v) => v === null || v === undefined ? '—' : v.toFixed(2) + '%';
+  el.innerHTML = '';
+  [['最新一週', L.week], ['殖利率', fmt(L.yield)], ['基準利率', fmt(L.base_rate)],
+   ['風險溢酬', fmt(L.risk_premium)], ['溢酬佔殖利率', L.share === null ? '—' : L.share.toFixed(1) + '%']].forEach(([k, v]) => {
+    const span = document.createElement('span');
+    span.append(document.createTextNode(k + '：'));
+    const b = document.createElement('b'); b.textContent = v; span.append(b);
+    el.append(span);
+  });
+}
+
+function renderCreditDecompChart() {
+  const d = state.creditDecompData;
+  if (!d) return;
+  const rating = state.creditDecompRating;
+  const s = d.series[rating];
+  document.querySelectorAll('.cd-rating-btn').forEach(b => b.classList.toggle('active', b.dataset.rating === rating));
+  renderCreditDecompLatest(d, rating);
+  if (state.bondsCreditDecompChart) state.bondsCreditDecompChart.destroy();
+  state.bondsCreditDecompChart = new Chart(document.getElementById('bondsCreditDecompChart'), {
+    type: 'line',
+    data: {
+      labels: d.weeks,
+      datasets: [
+        { label: '基準利率', data: s.base_rate, stack: 'decomp', borderColor: '#1a2980', backgroundColor: 'rgba(26,41,128,0.45)', fill: 'origin', borderWidth: 1, pointRadius: 0, tension: 0 },
+        { label: '風險溢酬 (OAS)', data: s.risk_premium, stack: 'decomp', borderColor: '#e53935', backgroundColor: 'rgba(229,57,53,0.45)', fill: '-1', borderWidth: 1, pointRadius: 0, tension: 0 },
+        { label: '殖利率', data: s.yield, stack: 'yield', borderColor: '#111111', borderWidth: 1.5, pointRadius: 0, tension: 0, fill: false },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { labels: { color: TXO_INK } },
+        cdEventBands: { windows: d.event_windows },
+        tooltip: {
+          callbacks: {
+            title: (items) => `${CD_LABELS[rating]}　週 ${items[0].label}`,
+            label: (ctx) => `${ctx.dataset.label}: ${ctx.raw === null ? '—' : ctx.raw.toFixed(2) + '%'}`,
+            footer: (items) => { const i = items[0].dataIndex; return s.share[i] === null ? '' : `溢酬佔殖利率 ${s.share[i].toFixed(1)}%`; },
+          },
+        },
+      },
+      scales: {
+        x: { ticks: cdYearTicks(d.weeks), grid: { color: cdYearGrid(d.weeks) } },
+        y: { stacked: true, beginAtZero: true, ticks: { color: TXO_INK, callback: (v) => Number(v.toFixed(2)) + '%' }, grid: { color: TXO_GRID } },
+      },
+    },
+    plugins: [cdEventBandPlugin],
+  });
+}
+
+function renderCreditShareChart() {
+  const d = state.creditDecompData;
+  if (state.bondsCreditShareChart) state.bondsCreditShareChart.destroy();
+  state.bondsCreditShareChart = new Chart(document.getElementById('bondsCreditShareChart'), {
+    type: 'line',
+    data: {
+      labels: d.weeks,
+      datasets: Object.keys(CD_COLORS).map(r => ({
+        label: CD_LABELS[r], data: d.series[r].share, borderColor: CD_COLORS[r], borderWidth: 1.6, pointRadius: 0, tension: 0, fill: false,
+      })),
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { labels: { color: TXO_INK } },
+        cdEventBands: { windows: d.event_windows },
+        tooltip: { callbacks: { title: (items) => `週 ${items[0].label}`, label: (ctx) => `${ctx.dataset.label}: ${ctx.raw === null ? '—' : ctx.raw.toFixed(1) + '%'}` } },
+      },
+      scales: {
+        x: { ticks: cdYearTicks(d.weeks), grid: { color: cdYearGrid(d.weeks) } },
+        y: { min: 0, max: 100, ticks: { color: TXO_INK, callback: (v) => v + '%' }, grid: { color: TXO_GRID } },
+      },
+    },
+    plugins: [cdEventBandPlugin],
+  });
+}
+
+function renderCreditDecompEvents() {
+  const d = state.creditDecompData;
+  const wrap = document.getElementById('creditDecompEventsWrap');
+  const table = document.createElement('table');
+  table.className = 'cd-events';
+  const head = document.createElement('tr');
+  ['事件', '評等', '高點週', '殖利率', '基準利率', '風險溢酬', '最新溢酬', '最新 / 高點'].forEach(h => {
+    const th = document.createElement('th'); th.textContent = h; head.append(th);
+  });
+  table.append(head);
+  d.events.forEach(e => {
+    const tr = document.createElement('tr');
+    const pct = (v) => v === null ? '—' : v.toFixed(2) + '%';
+    [e.event, CD_LABELS[e.rating], e.peak_week, pct(e.yield), pct(e.base_rate), pct(e.risk_premium), pct(e.now_risk_premium), e.now_vs_peak_pct + '%']
+      .forEach((c, i) => {
+        const td = document.createElement('td'); td.textContent = c;
+        if (i === 7 && e.now_vs_peak_pct >= 100) td.className = 'cd-hot';
+        tr.append(td);
+      });
+    table.append(tr);
+  });
+  wrap.replaceChildren(table);
+}
+
+async function loadBondsCreditDecomposition() {
+  try {
+    state.creditDecompData = await api('/api/bonds/credit-decomposition');
+  } catch (err) {
+    document.getElementById('creditDecompLatest').textContent = '信用利差拆解資料載入失敗：' + err.message;
+    return;
+  }
+  document.querySelectorAll('.cd-rating-btn').forEach(btn => {
+    btn.onclick = () => { state.creditDecompRating = btn.dataset.rating; renderCreditDecompChart(); };
+  });
+  renderCreditDecompChart();
+  renderCreditShareChart();
+  renderCreditDecompEvents();
+}
+
 // 跟 buildPercentLineChart 一樣的「一次組好所有 options」安全模式，額外多開一條
 // 右側 Y2 座標軸，給利差之利差(HY-BBB)用陰影面積呈現，跟左軸的兩條原始利差線區隔開。
 function buildDualAxisChart(canvasId, existing, datasets, labels) {
@@ -2011,6 +2215,7 @@ async function initBondsView() {
     await loadBondsYieldCurve();
     await loadBondsAcmTermPremium();
     await loadBondsSpreadTrend();
+    await loadBondsCreditDecomposition();
     await loadBondsCreditTrend();
     await loadBondsInflationTrend();
     await loadBondsPolicyExpectation();

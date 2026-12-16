@@ -2,7 +2,9 @@
 來源全部是 FRED 公開 CSV (見 app/scrapers/fred.py)，不需要 API 金鑰。
 """
 
+import csv
 import logging
+import os
 from datetime import date, datetime, timedelta
 
 from app.db import init_db, session, upsert_bond_series
@@ -51,7 +53,34 @@ BOND_SERIES: dict[str, tuple[str, str, int]] = {
     # 見 app/main.py 的 _rates_from_index() 與 /api/bonds/inflation。PCE_INDEX 這類
     # 不進頂部關鍵指標卡片(指數水準本身沒有意義，只用來算增率)。
     "PCEPI": ("PCE物價指數 (綜合)", "PCE_INDEX", 0),
+    # 信用利差拆解 (殖利率 = 基準利率 + 風險溢酬)：ICE BofA 各評等公司債指數的有效殖利率
+    # (Effective Yield) 與 OAS。BBB 的 OAS 已在上面 CREDIT 類別，這裡只補其他 7 條。
+    # CREDIT_DECOMP 不進頂部關鍵指標卡片，只給 /api/bonds/credit-decomposition 用。
+    "BAMLC0A2CAA": ("AA 公司債 OAS", "CREDIT_DECOMP", 0),
+    "BAMLC0A2CAAEY": ("AA 公司債有效殖利率", "CREDIT_DECOMP", 0),
+    "BAMLC0A3CA": ("A 公司債 OAS", "CREDIT_DECOMP", 0),
+    "BAMLC0A3CAEY": ("A 公司債有效殖利率", "CREDIT_DECOMP", 0),
+    "BAMLC0A4CBBBEY": ("BBB 公司債有效殖利率", "CREDIT_DECOMP", 0),
+    "BAMLH0A3HYC": ("CCC 及以下高收益債 OAS", "CREDIT_DECOMP", 0),
+    "BAMLH0A3HYCEY": ("CCC 及以下高收益債有效殖利率", "CREDIT_DECOMP", 0),
 }
+
+# 信用利差拆解圖用的評等 -> (有效殖利率序列, OAS 序列)
+CREDIT_DECOMP_RATINGS: dict[str, tuple[str, str]] = {
+    "AA": ("BAMLC0A2CAAEY", "BAMLC0A2CAA"),
+    "A": ("BAMLC0A3CAEY", "BAMLC0A3CA"),
+    "BBB": ("BAMLC0A4CBBBEY", "BAMLC0A4CBBB"),
+    "CCC": ("BAMLH0A3HYCEY", "BAMLH0A3HYC"),
+}
+
+# FRED 從 2026-04 起 ICE BofA 序列只保留最近 3 年，抓不到 2018 年以來的歷史。
+# 2018-01 ~ 2026-12 的週資料(週收盤值，週一為標記日)另外存成 data/seed/ 的 CSV，
+# 以 "<series_id>__WEEKLY_SEED" 的 series_id 寫進 bond_series，跟每日 FRED 資料分開存，
+# 避免日頻/週頻混在同一條序列裡、影響其他用到 BAMLC0A4CBBB 的圖表與百分位計算。
+CREDIT_SEED_SUFFIX = "__WEEKLY_SEED"
+CREDIT_SEED_CSV = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "seed", "credit_decomp_weekly_seed.csv"
+)
 
 DEFAULT_BACKFILL_DAYS = 730  # 預設回溯 2 年，足夠算 YTD 及較長的走勢圖
 
@@ -85,9 +114,35 @@ def _fetch_all(start: date, end: date) -> dict:
     return result
 
 
+def seed_credit_decomp_history() -> int:
+    """把 data/seed/ 的週資料寫進 bond_series (series_id 加上 CREDIT_SEED_SUFFIX)。
+    已經寫過(該 series_id 有資料)就跳過，所以每次排程呼叫都很便宜；要重灌就先刪掉那些列。
+    """
+    if not os.path.exists(CREDIT_SEED_CSV):
+        log.warning("找不到信用利差歷史週資料 %s，略過", CREDIT_SEED_CSV)
+        return 0
+    with open(CREDIT_SEED_CSV, newline="", encoding="utf-8") as f:
+        by_series: dict[str, list[dict]] = {}
+        for r in csv.DictReader(f):
+            by_series.setdefault(r["series_id"], []).append({"obs_date": r["week"], "value": float(r["value"])})
+    fetched_at = datetime.now().isoformat(timespec="seconds")
+    n = 0
+    with session() as conn:
+        for sid, rows in by_series.items():
+            seed_id = sid + CREDIT_SEED_SUFFIX
+            if conn.execute("SELECT 1 FROM bond_series WHERE series_id = ? LIMIT 1", (seed_id,)).fetchone():
+                continue
+            upsert_bond_series(conn, seed_id, [{**r, "fetched_at": fetched_at} for r in rows])
+            n += len(rows)
+    if n:
+        log.info("信用利差歷史週資料寫入 %d 筆", n)
+    return n
+
+
 def backfill(start: date, end: date) -> dict:
     """一次補齊 start~end (含) 區間的所有債市序列。"""
     init_db()
+    seed_credit_decomp_history()
     log.info("回溯下載債市資料 %s ~ %s ...", start, end)
     result = _fetch_all(start, end)
     log.info("債市資料回溯完成：%s", result)
@@ -97,6 +152,7 @@ def backfill(start: date, end: date) -> dict:
 def run_latest(lookback_days: int = 10) -> dict:
     """排程用：抓最近 lookback_days 天並覆寫，漏跑也能自動補齊。"""
     init_db()
+    seed_credit_decomp_history()
     end = date.today()
     start = end - timedelta(days=lookback_days)
     log.info("抓取債市最新資料 %s ~ %s ...", start, end)
