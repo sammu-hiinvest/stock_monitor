@@ -1,1 +1,1 @@
-[{"ticker": "00985A", "fund_name": "主動野村台灣50", "date": "2026-12-29", "action": "新增", "shares": 9877000.0, "prev_shares": 0, "share_diff": 9877000.0}]
+[{"ticker": "00985A", "fund_name": "主動野村台灣50", "date": "2026-12-29", "action": "新增", "shares": 9877000.0, "prev_shares": 0, "share_diff": 9877000.0}, {"ticker": "00985A", "fund_name": "主動野村台灣50", "date": "2026-12-30", "action": "加碼", "shares": 11656000.0, "prev_shares": 9877000.0, "share_diff": 1779000.0}]
